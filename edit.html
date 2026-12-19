@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodBridgeX - Edit Donation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f4;
+            margin: 0;
+        }
+
+        nav {
+            background: #176b45;
+            padding: 18px 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #176b45;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #176b45;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #105333;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #176b45;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/donate">Donate Food</a>
+    <a href="/dashboard">Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <h1>Edit Donation</h1>
+
+    <form method="POST">
+
+        <label>Food Name</label>
+        <input
+            type="text"
+            name="food_name"
+            value="{{ donation[1] }}"
+            required
+        >
+
+        <label>Quantity (Meals)</label>
+        <input
+            type="number"
+            name="quantity"
+            value="{{ donation[2] }}"
+            min="1"
+            required
+        >
+
+        <label>Pickup Location</label>
+        <input
+            type="text"
+            name="location"
+            value="{{ donation[3] }}"
+            required
+        >
+
+        <label>Deadline</label>
+        <input
+            type="datetime-local"
+            name="deadline"
+            value="{{ donation[4] }}"
+            required
+        >
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="/dashboard" class="back">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

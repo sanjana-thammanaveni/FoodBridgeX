@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodBridgeX - NGO Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f4;
+            margin: 0;
+        }
+
+        nav {
+            background: #176b45;
+            padding: 18px 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 45px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        h1 {
+            color: #176b45;
+            text-align: center;
+        }
+
+        p {
+            color: #666;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #176b45;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #105536;
+        }
+
+        .message {
+            padding: 12px;
+            text-align: center;
+            border-radius: 6px;
+            margin-bottom: 18px;
+        }
+
+        .success {
+            background: #d9f5df;
+            color: #176b45;
+        }
+
+        .error {
+            background: #ffe0e0;
+            color: #b00020;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #176b45;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/donate">Donate Food</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/ngo_register">Register NGO</a>
+    <a href="/ngos">NGO Directory</a>
+</nav>
+
+<div class="container">
+
+    <h1>NGO Registration</h1>
+
+    <p>Register your organization to receive food donation matches.</p>
+
+    {% if message %}
+        <div class="message {% if success %}success{% else %}error{% endif %}">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <form method="POST" action="/ngo_register">
+
+        <label>NGO Name</label>
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter NGO name"
+            required
+        >
+
+        <label>Location</label>
+        <input
+            type="text"
+            name="location"
+            placeholder="Enter city or area"
+            required
+        >
+
+        <label>Food Capacity (Meals)</label>
+        <input
+            type="number"
+            name="capacity"
+            min="1"
+            placeholder="Enter meal capacity"
+            required
+        >
+
+        <label>Contact Number</label>
+        <input
+            type="tel"
+            name="contact"
+            placeholder="Enter contact number"
+            required
+        >
+
+        <button type="submit">Register NGO</button>
+
+    </form>
+
+    <a class="back" href="/dashboard">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

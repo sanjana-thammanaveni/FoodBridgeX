@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Donation - FoodBridgeX</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf5ed;
+            margin: 0;
+            padding: 30px;
+        }
+
+        nav {
+            background: white;
+            padding: 20px;
+            text-align: right;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #21834b;
+            font-weight: bold;
+            margin: 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #21834b;
+            text-align: center;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #21834b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/donate">Donate Food</a>
+    <a href="/dashboard">Dashboard</a>
+</nav>
+
+<div class="container">
+    <h1>Donate Surplus Food</h1>
+
+    <form action="/donate" method="POST">
+
+        <label>Food Name</label>
+        <input type="text" name="food_name"
+               placeholder="Example: Rice and Curry" required>
+
+        <label>Quantity (Meals)</label>
+        <input type="number" name="quantity"
+               min="1" placeholder="Example: 50" required>
+
+        <label>Pickup Location</label>
+        <input type="text" name="location"
+               placeholder="Enter location" required>
+
+        <label>Pickup Deadline</label>
+        <input type="datetime-local" name="deadline" required>
+
+        <button type="submit">Submit Donation</button>
+
+    </form>
+</div>
+
+</body>
+</html>
