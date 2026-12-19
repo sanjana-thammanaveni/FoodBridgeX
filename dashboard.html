@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodBridgeX - Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background: #176b45;
+            padding: 18px 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #176b45;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1300px;
+            margin: 25px auto;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .stat-card h2 {
+            color: #176b45;
+            margin: 5px 0;
+        }
+
+        .stat-card p {
+            color: #555;
+            margin: 5px;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 16px;
+            background: #176b45;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #105235;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #176b45;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f8f3;
+        }
+
+        .edit-link, .match-link {
+            color: #176b45;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .delete-button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-button:hover {
+            background: #b02a37;
+        }
+
+        .alert-expired {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .alert-soon {
+            color: #e69500;
+            font-weight: bold;
+        }
+
+        .status-form {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        .status-form select {
+            max-width: 115px;
+        }
+
+        @media (max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 15px;
+            }
+
+            nav a {
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/donate">Donate Food</a>
+    <a href="/dashboard">Dashboard</a>
+</nav>
+
+<h1>FoodBridgeX Dashboard</h1>
+
+<div class="container">
+
+    <!-- Statistics -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Donations</p>
+            <h2>{{ total_donations }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Meals</p>
+            <h2>{{ total_meals }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Donations</p>
+            <h2>{{ pending_donations }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Donations</p>
+            <h2>{{ completed_donations }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- Search and Filters -->
+    <form action="/dashboard" method="GET" class="filter-box">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search food name"
+            value="{{ request.args.get('search', '') }}"
+        >
+
+        <input
+            type="text"
+            name="location"
+            placeholder="Filter by location"
+            value="{{ request.args.get('location', '') }}"
+        >
+
+        <select name="status">
+            <option value="">All Status</option>
+
+            <option value="Pending"
+                {% if request.args.get('status') == 'Pending' %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="Accepted"
+                {% if request.args.get('status') == 'Accepted' %}selected{% endif %}>
+                Accepted
+            </option>
+
+            <option value="Completed"
+                {% if request.args.get('status') == 'Completed' %}selected{% endif %}>
+                Completed
+            </option>
+        </select>
+
+        <button type="submit">Search / Filter</button>
+
+        <a href="/dashboard">
+            <button type="button">Reset</button>
+        </a>
+
+    </form>
+
+
+    <!-- Donations Table -->
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Food Name</th>
+                    <th>Quantity</th>
+                    <th>Location</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Expiry Alert</th>
+                    <th>Update Status</th>
+                    <th>NGO Matching</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for donation, alert in donations %}
+
+                <tr>
+
+                    <td>{{ donation[0] }}</td>
+                    <td>{{ donation[1] }}</td>
+                    <td>{{ donation[2] }}</td>
+                    <td>{{ donation[3] }}</td>
+                    <td>{{ donation[4] }}</td>
+                    <td>{{ donation[5] }}</td>
+
+                    <td>
+                        {% if alert == "Expired" %}
+                            <span class="alert-expired">Expired</span>
+
+                        {% elif alert == "Expiring Soon" %}
+                            <span class="alert-soon">Expiring Soon</span>
+
+                        {% else %}
+                            Safe
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <form
+                            action="/update_status/{{ donation[0] }}"
+                            method="POST"
+                            class="status-form"
+                        >
+
+                            <select name="status">
+                                <option value="Pending"
+                                    {% if donation[5] == "Pending" %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="Accepted"
+                                    {% if donation[5] == "Accepted" %}selected{% endif %}>
+                                    Accepted
+                                </option>
+
+                                <option value="Completed"
+                                    {% if donation[5] == "Completed" %}selected{% endif %}>
+                                    Completed
+                                </option>
+                            </select>
+
+                            <button type="submit">Update</button>
+
+                        </form>
+                    </td>
+
+                    <td>
+                        <a class="match-link"
+                           href="/match/{{ donation[0] }}">
+                            Find NGO
+                        </a>
+                    </td>
+
+                    <td>
+                        <a class="edit-link"
+                           href="/edit/{{ donation[0] }}">
+                            Edit
+                        </a>
+                    </td>
+
+                    <td>
+                        <form
+                            action="/delete/{{ donation[0] }}"
+                            method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete this donation?');"
+                        >
+                            <button type="submit" class="delete-button">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="11">No donations found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
